@@ -1,8 +1,7 @@
 import { useState } from "react";
 import "./App.css";
 
-const API_URL = "http://localhost:8080/api/contact";
-
+const API_URL = "https://portfolio-apiss.onrender.com/api/contact";
 const initialForm = {
   name: "",
   email: "",
@@ -31,8 +30,7 @@ function App() {
     setError("");
     setSuccess("");
 
-    const gmailPattern = /^[A-Za-z0-9._%+-]+@gmail\.com$/;
-
+    const gmailPattern = /^[A-Za-z0-9._%+-]+@gmail[.]com$/;
     if (!gmailPattern.test(form.email.trim())) {
       setError(
         "Please enter a valid Gmail address ending with @gmail.com."
@@ -842,8 +840,8 @@ function App() {
                   placeholder="name@gmail.com"
                   value={form.email}
                   onChange={handleChange}
-                  pattern="[A-Za-z0-9._%+-]+@gmail\.com"
-                  title="Please enter a valid Gmail address ending with @gmail.com."
+                  pattern="[A-Za-z0-9._%+-]+@gmail[.]com"
+                                    title="Please enter a valid Gmail address ending with @gmail.com."
                   required
                 />
 
