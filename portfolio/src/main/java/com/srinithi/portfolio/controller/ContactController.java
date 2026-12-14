@@ -19,7 +19,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/contact")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+    "http://localhost:5173",
+    "https://portfolio-fzet.onrender.com"
+})
 @Tag(
     name = "Contact API",
     description = "Manage contact messages submitted through the personal portfolio"
@@ -37,11 +40,7 @@ public class ContactController {
         this.emailService = emailService;
     }
 
-    // CREATE - POST
-    @Operation(
-        summary = "Submit contact message",
-        description = "Submit a new contact message. The message is saved and a Gmail notification is sent."
-    )
+    @Operation(summary = "Submit contact message")
     @PostMapping
     public ResponseEntity<String> submitContact(
             @Valid @RequestBody ContactMessageRequest request) {
@@ -54,7 +53,6 @@ public class ContactController {
         contactMessage.setMessage(request.getMessage());
 
         contactMessageService.saveContactMessage(contactMessage);
-
         emailService.sendContactNotification(contactMessage);
 
         return ResponseEntity
@@ -62,38 +60,21 @@ public class ContactController {
                 .body("Contact message submitted successfully!");
     }
 
-    // GET ALL CONTACTS
-    @Operation(
-        summary = "Get all contact messages",
-        description = "Retrieve all contact messages submitted through the portfolio."
-    )
     @GetMapping
     public ResponseEntity<List<ContactMessage>> getAllContacts() {
-
         return ResponseEntity.ok(
                 contactMessageService.getAllContactMessages()
         );
     }
 
-    // GET CONTACT BY ID
-    @Operation(
-        summary = "Get contact message by ID",
-        description = "Retrieve a specific contact message using its ID."
-    )
     @GetMapping("/{id}")
     public ResponseEntity<ContactMessage> getContactById(
             @PathVariable Long id) {
-
         return ResponseEntity.ok(
                 contactMessageService.getContactMessageById(id)
         );
     }
 
-    // UPDATE CONTACT
-    @Operation(
-        summary = "Update contact message",
-        description = "Update an existing contact message using its ID."
-    )
     @PutMapping("/{id}")
     public ResponseEntity<ContactMessage> updateContact(
             @PathVariable Long id,
@@ -111,11 +92,6 @@ public class ContactController {
         );
     }
 
-    // DELETE CONTACT
-    @Operation(
-        summary = "Delete contact message",
-        description = "Delete an existing contact message using its ID."
-    )
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteContact(
             @PathVariable Long id) {
